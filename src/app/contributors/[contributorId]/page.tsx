@@ -14,13 +14,13 @@ import { notFound } from 'next/navigation';
 import styles from '../../page.module.css';
 
 interface Params {
-  params: {
+  params: Promise<{
     contributorId: string;
-  };
+  }>;
 }
 
-export default function ContributorPage({ params }: Params) {
-  const { contributorId } = params;
+export default async function ContributorPage({ params }: Params) {
+  const { contributorId } = await params;
   const contributor = getContributorById(contributorId);
 
   if (!contributor) {
@@ -48,8 +48,8 @@ export default function ContributorPage({ params }: Params) {
   );
 }
 
-export function generateMetadata({ params }: Params): Metadata {
-  const { contributorId } = params;
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { contributorId } = await params;
   const contributor = getContributorById(contributorId);
 
   if (!contributor) {

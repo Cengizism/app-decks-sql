@@ -11,13 +11,13 @@ import path from 'path';
 import styles from '../../page.module.css';
 
 interface Params {
-  params: {
+  params: Promise<{
     pathId: string;
-  };
+  }>;
 }
 
-export default function PathPage({ params }: Params) {
-  const { pathId } = params;
+export default async function PathPage({ params }: Params) {
+  const { pathId } = await params;
   const path = getPathById(pathId);
 
   if (!path) {
@@ -45,8 +45,8 @@ export default function PathPage({ params }: Params) {
   );
 }
 
-export function generateMetadata({ params }: Params): Metadata {
-  const { pathId } = params;
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { pathId } = await params;
   const path = getPathById(pathId);
 
   if (!path) {

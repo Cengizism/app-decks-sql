@@ -11,13 +11,13 @@ import { notFound } from 'next/navigation';
 import styles from './page.module.css';
 
 interface Params {
-  params: {
+  params: Promise<{
     cardId: string;
-  };
+  }>;
 }
 
 export default async function CardPage({ params }: Params) {
-  const { cardId } = params;
+  const { cardId } = await params;
   const card = getCardById(cardId);
 
   if (!card) {
@@ -53,8 +53,8 @@ export default async function CardPage({ params }: Params) {
   );
 }
 
-export function generateMetadata({ params }: Params): Metadata {
-  const { cardId } = params;
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { cardId } = await params;
   const card = getCardById(cardId);
 
   if (!card) {

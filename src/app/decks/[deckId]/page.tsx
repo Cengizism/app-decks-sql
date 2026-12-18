@@ -8,13 +8,13 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 interface Params {
-  params: {
+  params: Promise<{
     deckId: string;
-  };
+  }>;
 }
 
-export default function DeckPage({ params }: Params) {
-  const { deckId } = params;
+export default async function DeckPage({ params }: Params) {
+  const { deckId } = await params;
   const deck = getDeckById(deckId);
 
   if (!deck) {
@@ -39,8 +39,8 @@ export default function DeckPage({ params }: Params) {
   );
 }
 
-export function generateMetadata({ params }: Params): Metadata {
-  const { deckId } = params;
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { deckId } = await params;
   const deck = getDeckById(deckId);
 
   if (!deck) {
