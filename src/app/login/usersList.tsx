@@ -8,7 +8,7 @@ import {
   Title2,
   makeStyles,
 } from '@fluentui/react-components';
-import { List, ListItem } from '@fluentui/react-list-preview';
+import { List, ListItem } from '@fluentui/react-list';
 import React from 'react';
 
 const useStyles = makeStyles({

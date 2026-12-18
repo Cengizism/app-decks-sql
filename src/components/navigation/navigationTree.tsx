@@ -13,7 +13,7 @@ import {
   NavCategoryItem,
   NavSubItem,
   NavSubItemGroup,
-} from '@fluentui/react-nav-preview';
+} from '@fluentui/react-nav';
 import Link from 'next/link';
 import React from 'react';
 

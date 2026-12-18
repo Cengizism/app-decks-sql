@@ -1,6 +1,6 @@
 import { useStateContext } from '@/state/stateProvider';
 import { Tooltip } from '@fluentui/react-components';
-import { Hamburger } from '@fluentui/react-nav-preview';
+import { Hamburger } from '@fluentui/react-nav';
 import React, { useCallback } from 'react';
 
 const HamburgerMenu: React.FC = () => {

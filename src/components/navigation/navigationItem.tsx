@@ -1,5 +1,5 @@
 import { useStateContext } from '@/state/stateProvider';
-import { NavItem } from '@fluentui/react-nav-preview';
+import { NavItem } from '@fluentui/react-nav';
 import Link from 'next/link';
 import React from 'react';
 

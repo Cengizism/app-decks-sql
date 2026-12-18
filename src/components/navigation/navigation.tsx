@@ -20,7 +20,7 @@ import {
   NavDrawerBody,
   NavDrawerHeader,
   NavSectionHeader,
-} from '@fluentui/react-nav-preview';
+} from '@fluentui/react-nav';
 import { usePathname } from 'next/navigation';
 import React, { useEffect } from 'react';
 
